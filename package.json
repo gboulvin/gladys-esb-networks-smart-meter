@@ -1,6 +1,6 @@
 {
   "name": "gladys-esb-networks-smart-meter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Gladys Assistant integration for ESB Networks smart meters (Ireland).",
   "type": "module",

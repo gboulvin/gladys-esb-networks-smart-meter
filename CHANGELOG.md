@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - First version of the ESB Networks smart meter integration (Ireland, cloud): sign-in to the ESB Networks account, download of the half-hourly readings, one smart meter device (30-minute and daily consumption, published with their real dates).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather provider and demo scene/widget entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-esb-networks-smart-meter/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-esb-networks-smart-meter/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-esb-networks-smart-meter/releases/tag/v1.1.0

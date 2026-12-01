@@ -8,8 +8,8 @@
     "de": "30-Minuten-Lastgang irischer ESB-Networks-Smart-Meter",
     "es": "Curva de carga de 30 min de los contadores de ESB Networks"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-esb-networks-smart-meter:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-esb-networks-smart-meter:1.1.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-esb-networks-smart-meter/main/cover.png",
   "categories": ["energy"],
