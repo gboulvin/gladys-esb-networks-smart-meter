@@ -3,177 +3,341 @@
   "type": "device",
   "name": "ESB Networks smart meter",
   "description": {
-    "en": "Courbe de charge 30 min des compteurs irlandais",
-    "fr": "Intégration ESB Networks smart meter pour Gladys Assistant.",
-    "de": "ESB Networks smart meter-Integration für Gladys Assistant.",
-    "es": "Integración de ESB Networks smart meter para Gladys Assistant."
+    "en": "30-minute load curve of Irish ESB Networks smart meters",
+    "fr": "Courbe de charge 30 min des compteurs irlandais ESB Networks",
+    "de": "30-Minuten-Lastgang irischer ESB-Networks-Smart-Meter",
+    "es": "Curva de carga de 30 min de los contadores de ESB Networks"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-esb-networks-smart-meter:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-esb-networks-smart-meter/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the e-mail and password of your ESB Networks account (myaccount.esbnetworks.ie) and the MPRN of your meter, printed on your bill. Your smart meter must be registered on that account.",
+        "fr": "Utilisez l'e-mail et le mot de passe de votre compte ESB Networks (myaccount.esbnetworks.ie) et le MPRN de votre compteur, imprimé sur votre facture. Votre compteur intelligent doit être rattaché à ce compte.",
+        "de": "Verwenden Sie E-Mail und Passwort Ihres ESB-Networks-Kontos (myaccount.esbnetworks.ie) und die MPRN Ihres Zählers von der Rechnung. Der Smart Meter muss in diesem Konto registriert sein.",
+        "es": "Use el correo y la contraseña de su cuenta ESB Networks (myaccount.esbnetworks.ie) y el MPRN de su contador, impreso en la factura. El contador inteligente debe estar registrado en esa cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://myaccount.esbnetworks.ie",
+          "label": {
+            "en": "ESB Networks account",
+            "fr": "Compte ESB Networks",
+            "de": "ESB-Networks-Konto",
+            "es": "Cuenta de ESB Networks"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "mprn",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "MPRN",
+        "fr": "MPRN",
+        "de": "MPRN",
+        "es": "MPRN"
+      },
+      "description": {
+        "en": "The 11-digit meter point number of your meter.",
+        "fr": "Le numéro de point de comptage à 11 chiffres de votre compteur.",
+        "de": "Die 11-stellige Zählpunktnummer Ihres Zählers.",
+        "es": "El número de punto de suministro de 11 dígitos de su contador."
+      },
+      "placeholder": {
+        "en": "e.g. 10123456789",
+        "fr": "ex. 10123456789",
+        "de": "z. B. 10123456789",
+        "es": "p. ej. 10123456789"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
+      "description": {
+        "en": "E-mail of your ESB Networks account.",
+        "fr": "E-mail de votre compte ESB Networks.",
+        "de": "E-Mail Ihres ESB-Networks-Kontos.",
+        "es": "Correo de su cuenta ESB Networks."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.com",
+        "de": "name@beispiel.com",
+        "es": "nombre@ejemplo.com"
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of your ESB Networks account.",
+        "fr": "Mot de passe de votre compte ESB Networks.",
+        "de": "Passwort Ihres ESB-Networks-Kontos.",
+        "es": "Contraseña de su cuenta ESB Networks."
+      }
+    },
+    {
+      "key": "sync_interval_hours",
+      "type": "number",
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 6,
+      "min": 1,
+      "max": 24,
+      "label": {
+        "en": "Refresh interval (hours)",
+        "fr": "Intervalle de rafraîchissement (heures)",
+        "de": "Aktualisierungsintervall (Stunden)",
+        "es": "Intervalo de actualización (horas)"
+      },
+      "description": {
+        "en": "How often the readings are downloaded. ESB publishes them with a delay, a few times a day is enough.",
+        "fr": "Fréquence de téléchargement des relevés. ESB les publie avec du retard : quelques fois par jour suffisent.",
+        "de": "Wie oft die Messwerte geladen werden. ESB veröffentlicht sie verzögert, einige Male täglich genügt.",
+        "es": "Frecuencia de descarga de las lecturas. ESB las publica con retraso: unas pocas veces al día bastan."
+      }
+    },
+    {
+      "key": "high_consumption_kwh",
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "label": {
+        "en": "High consumption threshold (kWh)",
+        "fr": "Seuil de forte consommation (kWh)",
+        "de": "Schwelle für hohen Verbrauch (kWh)",
+        "es": "Umbral de consumo alto (kWh)"
+      },
+      "description": {
+        "en": "A half-hour above this value fires the \"High consumption\" scene trigger. 0 turns it off.",
+        "fr": "Une demi-heure au-dessus de cette valeur déclenche « Forte consommation » dans les scènes. 0 désactive.",
+        "de": "Eine halbe Stunde über diesem Wert löst den Szenen-Auslöser „Hoher Verbrauch“ aus. 0 deaktiviert.",
+        "es": "Media hora por encima de este valor activa el disparador «Consumo alto». 0 lo desactiva."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 90
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_readings",
+      "label": {
+        "en": "New meter readings",
+        "fr": "Nouveaux relevés du compteur",
+        "de": "Neue Zählermesswerte",
+        "es": "Nuevas lecturas del contador"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "New half-hourly readings were downloaded from ESB Networks.",
+        "fr": "De nouveaux relevés de 30 min ont été téléchargés depuis ESB Networks.",
+        "de": "Neue Halbstundenwerte wurden von ESB Networks geladen.",
+        "es": "Se descargaron nuevas lecturas de 30 min de ESB Networks."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "readings",
+          "type": "number",
+          "label": {
+            "en": "Number of readings",
+            "fr": "Nombre de relevés",
+            "de": "Anzahl Messwerte",
+            "es": "Número de lecturas"
+          }
+        },
+        {
+          "key": "energy_kwh",
+          "type": "number",
+          "label": {
+            "en": "Energy of the new readings (kWh)",
+            "fr": "Énergie des nouveaux relevés (kWh)",
+            "de": "Energie der neuen Messwerte (kWh)",
+            "es": "Energía de las nuevas lecturas (kWh)"
+          }
+        },
+        {
+          "key": "last_reading_at",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Time of the last reading",
+            "fr": "Heure du dernier relevé",
+            "de": "Zeit der letzten Messung",
+            "es": "Hora de la última lectura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "high_consumption",
+      "label": {
+        "en": "High consumption",
+        "fr": "Forte consommation",
+        "de": "Hoher Verbrauch",
+        "es": "Consumo alto"
+      },
+      "description": {
+        "en": "A half-hour went above the threshold set in the configuration.",
+        "fr": "Une demi-heure a dépassé le seuil défini dans la configuration.",
+        "de": "Eine halbe Stunde lag über der konfigurierten Schwelle.",
+        "es": "Una media hora superó el umbral definido en la configuración."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "energy_kwh",
+          "type": "number",
+          "label": {
+            "en": "Energy of the half-hour (kWh)",
+            "fr": "Énergie de la demi-heure (kWh)",
+            "de": "Energie der halben Stunde (kWh)",
+            "es": "Energía de la media hora (kWh)"
+          }
+        },
+        {
+          "key": "reading_at",
+          "type": "string",
+          "label": {
+            "en": "End of the half-hour",
+            "fr": "Fin de la demi-heure",
+            "de": "Ende der halben Stunde",
+            "es": "Fin de la media hora"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_readings",
+      "label": {
+        "en": "Refresh the meter readings",
+        "fr": "Rafraîchir les relevés du compteur",
+        "de": "Zählermesswerte aktualisieren",
+        "es": "Actualizar las lecturas del contador"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Download the latest readings from ESB Networks now.",
+        "fr": "Télécharge dès maintenant les derniers relevés depuis ESB Networks.",
+        "de": "Lädt jetzt die neuesten Messwerte von ESB Networks.",
+        "es": "Descarga ahora las últimas lecturas de ESB Networks."
+      },
+      "timeout_seconds": 90,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "new_readings",
+          "type": "number",
+          "label": {
+            "en": "New readings",
+            "fr": "Nouveaux relevés",
+            "de": "Neue Messwerte",
+            "es": "Lecturas nuevas"
+          }
+        },
+        {
+          "key": "last_interval_kwh",
+          "type": "number",
+          "label": {
+            "en": "Last half-hour (kWh)",
+            "fr": "Dernière demi-heure (kWh)",
+            "de": "Letzte halbe Stunde (kWh)",
+            "es": "Última media hora (kWh)"
+          }
+        },
+        {
+          "key": "daily_kwh",
+          "type": "number",
+          "label": {
+            "en": "Day total (kWh)",
+            "fr": "Total du jour (kWh)",
+            "de": "Tagessumme (kWh)",
+            "es": "Total del día (kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "energy_status",
+      "label": {
+        "en": "Smart meter",
+        "fr": "Compteur intelligent",
+        "de": "Smart Meter",
+        "es": "Contador inteligente"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Last half-hour, day total and sync state of the meter.",
+        "fr": "Dernière demi-heure, total du jour et état de la synchro.",
+        "de": "Letzte halbe Stunde, Tagessumme und Synchronisierungsstatus.",
+        "es": "Última media hora, total del día y estado de la sincronización."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 90
     }
-  ]
+  ],
+  "countries": ["IE"]
 }

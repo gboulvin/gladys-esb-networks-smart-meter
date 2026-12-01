@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the ESB Networks smart meter integration, created from the Gladys JavaScript template.
+- First version of the ESB Networks smart meter integration (Ireland, cloud): sign-in to the ESB Networks account, download of the half-hourly readings, one smart meter device (30-minute and daily consumption, published with their real dates).
+- Scene triggers `new_readings` and `high_consumption`, scene action `refresh_readings`, dashboard widget `energy_status`, configuration action `test_connection`.
+- Manifest texts in English, French, German and Spanish, with `transports: cloud` and `countries: IE`; user documentation in the four languages; cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
+
+### Removed
+
+- The demonstration devices, weather provider and demo scene/widget entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-esb-networks-smart-meter/commits/main
