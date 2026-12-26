@@ -87,17 +87,19 @@ export function parseHdf(csv) {
   return readings.sort((a, b) => a.at - b.at);
 }
 
+// Built once: Intl formatters hold native memory the GC does not see, and
+// dublinDay runs for every reading.
+const DUBLIN_DAY = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Dublin',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
 /** Irish calendar day (YYYY-MM-DD) of an instant: what "today" means to the meter. */
 export function dublinDay(date) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Europe/Dublin',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    })
-      .formatToParts(date)
-      .map((part) => [part.type, part.value]),
+    DUBLIN_DAY.formatToParts(date).map((part) => [part.type, part.value]),
   );
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
